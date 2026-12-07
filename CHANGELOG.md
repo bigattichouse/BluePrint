@@ -80,6 +80,10 @@ There is no released version yet. All changes are in the Unreleased section.
 
 ### Fixed
 
+- Removed `openscad.md` and `askelectronics.md` from the top directory.
+  They were copies of the files in `guides/`, which the catalog, the
+  README, and `make install` use.
+
 - `ears-lint`: a comma after the first keyword ("If, as a result, …")
   no longer gives `ears-pattern`. A glossary name can start a ubiquitous
   requirement. A quoted or `code` "shall" is not counted. `name-system`
@@ -87,6 +91,12 @@ There is no released version yet. All changes are in the Unreleased section.
   `Expect` are not a number. `long-sentence` counts each sentence.
 
 ### Changed
+
+- `blueprint-electronics.md` and `blueprint-openscad.md`: the text follows
+  the STE rules. `ste-lint --blueprint-spec` gave 72 and 43 findings, and
+  now gives only "robust", the name of the tool. The verification ladder
+  now gives instructions ("Trust a part only when ..."), not passive
+  statements.
 
 - `tools/asd-ste100-skill` is a copy of
   [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (MIT),
