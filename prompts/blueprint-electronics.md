@@ -18,6 +18,10 @@ specialized for circuits that must be built, powered, and measured.*
   failure modes, and the verification workflow.
 - **guides/openscad.md** — consult it when the circuit needs a mechanical
   case, panel, or enclosure.
+- **guides/design-rules.md** — product design rules by John Teel,
+  Predictable Designs: schematic, power, protection, parts, ESP32, PCB
+  layout, EMC, and grounding. It is a short paraphrase with links. Check the design
+  against the sections that apply, and name the rule ID in each decision.
 
 ---
 
@@ -794,6 +798,12 @@ circuit images as deliverables.
 
 Apply these where relevant. Name them explicitly when they inform a decision.
 
+The rules in **guides/design-rules.md** add to these principles. They are
+specific (reverse polarity, ESD at each connector, gate pull resistors,
+decoupling distance, ceramic DC bias, the switching regulator hot loop).
+Check them in specification mode and in the dialectic review, and turn
+each rule that applies into a test or a check.
+
 ### 9.1 Function
 - **Write the requirements first, by hand.** Supply voltage, current, input
   and output ranges, environment, size, budget. The LLM cannot design to
@@ -1090,6 +1100,8 @@ measurement log linked together. Use clear names such as
 [ ] Ratings respected: voltage, current, power, thermal, with margin stated
 [ ] No floating supply pins; no pin conflicts
 [ ] Support components present: decoupling, pull-ups, flyback, protection
+[ ] Design rules checked (guides/design-rules.md); each one that applies
+    is a test or a check, or the reason it does not apply is recorded
 [ ] Power budget: available exceeds consumed, margin stated
 [ ] Firmware state table complete; every transition and safety action named
 [ ] Firmware host tests pass on the PC before any flash

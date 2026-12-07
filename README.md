@@ -101,7 +101,7 @@ All prompts are in the `prompts/` directory.
 | `security-considerations.md`, `security-mini.md` | Add security requirements to a design |
 | `database-patterns.md` | Specify database schemas, queries, and migrations |
 
-The `guides/` directory has two reference guides that the hardware prompts use: `openscad.md` (OpenSCAD to fabrication) and `askelectronics.md` (how to use AI in electronics design). `make install` installs them, and `blueprint path guide-openscad` gives the path.
+The `guides/` directory has three reference guides that the hardware prompts use: `openscad.md` (OpenSCAD to fabrication), `askelectronics.md` (how to use AI in electronics design), and `design-rules.md` (product design rules by John Teel, Predictable Designs, as a paraphrase with links). `make install` installs them, and `blueprint path guide-openscad` gives the path.
 
 ## How BluePrint Writes
 
