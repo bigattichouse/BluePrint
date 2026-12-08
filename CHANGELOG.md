@@ -11,13 +11,15 @@ There is no released version yet. All changes are in the Unreleased section.
 
 ### Added
 
-- `guides/design-rules.md`: product design rules (hardware, schematic,
-  power supply, protection, capacitors, batteries, ESP32, PCB layout,
-  checks before ordering, EMC, grounding) from 10 articles by John Teel,
-  Predictable Designs, as a paraphrase in Simplified Technical English
-  with credit and links. `blueprint-electronics` names it in the
-  reference list, in section 9, and in the checklist. From the
-  circuitry project (`spec/lessons/`), where the rules are in use.
+- `blueprint-electronics` section 17, Product Design Rules: rules for
+  hardware, schematic, power supply, protection, capacitors, batteries,
+  ESP32, PCB layout, checks before ordering, EMC, and grounding, from 10
+  articles by John Teel, Predictable Designs, as a paraphrase in
+  Simplified Technical English with credit and links. Section 9 and the
+  checklist refer to it. It was first a separate guide
+  (`guides/design-rules.md`); it is now in the prompt, so the rules load
+  with the electronics skill. From the circuitry project
+  (`spec/lessons/`), where the rules are in use.
 - `ste-lint --blueprint-spec` (`tools/asd-ste100-skill`): reads
   a `blueprint-specification` file. A block heading (`Requirement REQ-001
   [event]:`, `Verify V-012 name:`) is markup and ends the prose block,
