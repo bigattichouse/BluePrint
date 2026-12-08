@@ -1301,9 +1301,9 @@ Sources, read 2026-12-07, paraphrase:
 |---|---|---|
 | BAT-7 | 9 V alkaline. | About 500-600 mAh, at 3-4× the cost per unit of energy of AA cells. A linear drop to 3.3 V loses about 2/3 as heat. Use 2 × AA (about 3 V), or 1 LiPo with a charger IC. |
 | BAT-6 | Alkalines in high-drain products. | A cell sags to about 1.1 V under load. They are poor in the cold and they leak. Use low self-discharge NiMH (1.2 V per cell) or lithium iron disulfide (L91 type). |
-| BAT-5 | Coin cells for more than tiny loads. | A CR2032 (3 V, 225 mAh) gives its rating only at a few hundred µA. Its resistance goes from tens to hundreds of ohms. A 10-15 mA radio burst resets the MCU, and you get about 1/3 of the capacity. US Reese's Law (2022): child-resistant compartment and labels. |
+| BAT-5 | Coin cells for more than tiny loads. | A CR2032 (3 V, 225 mAh) gives its rating only at a few hundred µA. Its resistance goes from tens to hundreds of ohms. A 10-15 mA radio burst resets the MCU, and the cell gives only about 1/3 of its capacity. US Reese's Law (2022): child-resistant compartment and labels. |
 | BAT-4 | Sealed-in batteries. | EU Battery Regulation article 11 (from 2027-02-18): the user must be able to replace a portable battery (5 kg or less) with common tools. Keep spares for 5 years. Some products are exempt. A screwed battery door solves this. |
-| BAT-3 | Unprotected 18650 cells. | Below about 2.5 V the cell gets damage and can later short. A short can give 10 A or more. Fake cells claim 9900 mAh. The best real cells are about 3500 mAh. Use protected cells or a BMS pack, from known makers through authorized distributors. |
+| BAT-3 | Unprotected 18650 cells. | Below about 2.5 V the cell takes damage and can later short. A short can give 10 A or more. Fake cells claim 9900 mAh. The best real cells are about 3500 mAh. Use protected cells or a BMS pack, from known makers through authorized distributors. |
 | BAT-2 | Bare LiPo pouch cells. | Use a pouch with a protection board and a datasheet. Charge with CC/CV and a hard 4.2 V limit, with temperature monitoring. Leave space for swelling. |
 | BAT-1 | Uncertified lithium packs. | Ask for the UN38.3 test summary, the cell datasheet and the IEC 62133 report before you pay. Without UN38.3 the pack cannot ship by air. |
 
@@ -1325,7 +1325,7 @@ Read 2026-12-07. Paraphrase. The source counts down from 11 to 1.
 | ESP-4 | Use only the antennas in the module's certification. | A different antenna type or a higher gain voids the module's certification. Check the FCC filing. |
 | ESP-3 | Keep the antenna clear of copper and metal. | No copper on any layer near the antenna. Let the antenna stick out past the board edge if possible. A lithium battery nearby is metal too. Test the range in the finished enclosure. |
 | ESP-2 | Start with a pre-certified module. | Testing costs well over $10,000. At $1 saved per board, you need 10,000 boards to break even. Consider the MINI modules if size matters. |
-| ESP-1 | Design the supply for a battery, not only USB. | A 1-cell lithium battery goes from 4.2 V to about 3 V. Many dev-board regulators need about 1 V of headroom and fall below the ESP32's 3 V minimum. Wi-Fi bursts of a few hundred mA cause brownout resets. Espressif recommends a supply of at least 500 mA. Use a buck-boost. Use an LDO only if the product stops before the battery gets too low. Add bulk capacitance at the module. Test at the lowest battery voltage while the radio transmits. |
+| ESP-1 | Design the supply for a battery, not only USB. | A 1-cell lithium battery goes from 4.2 V to about 3 V. Many dev-board regulators need about 1 V of headroom and fall below the ESP32's 3 V minimum. Wi-Fi bursts of a few hundred mA cause brownout resets. Espressif recommends a supply of at least 500 mA. Use a buck-boost. Use an LDO only if the product stops before the battery voltage is too low. Add bulk capacitance at the module. Test at the lowest battery voltage while the radio transmits. |
 
 ### 17.6 PCB layout rules and checks before ordering
 
@@ -1357,7 +1357,7 @@ Sources, read 2026-12-07, paraphrase:
 
 | ID | Check | Do this |
 |---|---|---|
-| PCB-O9 | Run ERC. | Fix or explain each error. ERC does not find a missing pull-up, a missing supply cap or swapped TX and RX: check each IC pin against its datasheet. Get a second person to look. |
+| PCB-O9 | Run ERC. | Correct or explain each error. ERC does not find a missing pull-up, a missing supply cap or swapped TX and RX: check each IC pin against its datasheet. Ask a second person to look. |
 | PCB-O8 | Use the fab's rules and stackup. | Take the track, space, drill and copper-to-edge limits from the fab, not the tool defaults. Stay above the minimums. Example: a 50 Ω antenna track is about 3 mm wide on 2 layers, about 1/10 of that on 4 layers. |
 | PCB-O7 | Make sure each part is in stock and active. | At least two distributors. No NRND parts. Search the full part number (the suffix sets the package). Order the parts now: PCB-O1 needs them. |
 | PCB-O6 | Check the power and ground layout. | DRC does not check current. Follow each rail from the input to each load. Look for thin necks and single vias. |
@@ -1383,7 +1383,7 @@ Sources, read 2026-12-07, paraphrase:
 |---|---|---|
 | EMC-C11 | Do not ignore creepage and clearance on mains boards. | The peak voltage sets the clearance (air). The RMS voltage sets the creepage (surface). A slot between tracks adds creepage. IEC 62368 distances can be 5 mm or more. Keep the high-voltage part in its own zone, or use an external adapter. |
 | EMC-C10 | Do not route tracks under or near the crystal. | Put the crystal near the clock pins, with short tracks. Follow the chip's guide for the copper below. Keep it away from the edge and connectors. |
-| EMC-C9 | Do not omit the filter at the power input. | A board that connects to the wall, also through an adapter, gets a conducted emissions test. Put a ferrite bead or small inductor with a capacitor on each side at the power connector. Check that the regulator stays stable. Keep the filter input and output apart. |
+| EMC-C9 | Do not omit the filter at the power input. | A board that connects to the wall, also through an adapter, must pass a conducted emissions test. Put a ferrite bead or small inductor with a capacitor on each side at the power connector. Check that the regulator stays stable. Keep the filter input and output apart. |
 | EMC-C8 | Do not let the regulator hot loop grow. | Same as PCB-L6. Put a small ceramic at the regulator input and ground pins, with no vias between. Keep the switch-node copper small. |
 | EMC-C7 | Do not drive an external line with a full-speed edge. | The edge rate matters more than the clock rate. Put 22-100 Ω in series at the driver, and use the slowest GPIO speed that works. Not on USB: follow the chip maker. |
 | EMC-C6 | Do not let a signal leave the board without ESD protection. | Put the diode at the connector, with the signal track through its pad (not a branch). Give its ground pin its own via at the pad. |
