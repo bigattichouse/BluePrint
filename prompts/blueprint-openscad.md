@@ -6,7 +6,8 @@ the design from intent to a fabricated, verified part.*
 
 *Companion prompts: **blueprint-prompt.md** (the core framework this extends),
 **maker-blueprint.md** (broader physical-design BluePrint),
-**blueprint-experiments.md** (coupon and design-space exploration), and
+**blueprint-experiments.md** (coupon and design-space exploration),
+**blueprint-lasercut.md** (laser-cut sheet parts, finger joints, and inserts), and
 **blueprint-observational.md** (fitting models from measured data). This prompt
 is the OpenSCAD-specific instance of the core: the same discipline, specialized
 for parts that must be made and measured.*

@@ -92,6 +92,7 @@ All prompts are in the `prompts/` directory.
 | `blueprint-specification.md` | Write requirements and tests in STE, with EARS patterns and `Expect` clauses |
 | `maker-blueprint.md` | Design physical objects, experiments, and hardware |
 | `blueprint-openscad.md` | Design parts in OpenSCAD for 3D printing, laser cutting, and CNC, and check them as solids |
+| `blueprint-lasercut.md` | Design laser-cut sheet parts: measured kerf and stock, finger joints, press-fit checks, printed inserts, and coupons |
 | `blueprint-electronics.md` | Design electronics, simulate them in ngspice, and measure them on the bench |
 | `blueprint-model.md` | Make a mathematical model of a physical system |
 | `blueprint-experiments.md` | Explore the design space of a model and test it with hardware |

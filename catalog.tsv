@@ -11,6 +11,7 @@ prompt	blueprint-experiment-worksheet	prompts/blueprint-experiment-worksheet.md	
 prompt	blueprint-observational	prompts/blueprint-observational.md	blueprint-observational	Make a model from data that already exists, with identifiability checks, backtests, pre-registered forecasts, and drift tracking.
 prompt	maker-blueprint	prompts/maker-blueprint.md	blueprint-maker	Design physical objects, materials, processes, and test plans in Maker BluePrint notation.
 prompt	blueprint-openscad	prompts/blueprint-openscad.md	blueprint-openscad	Design parts in OpenSCAD for 3D printing, laser cutting, and CNC, with fit coupons, geometry checks as a script, renders, and a fabrication handoff.
+prompt	blueprint-lasercut	prompts/blueprint-lasercut.md	blueprint-lasercut	Design laser-cut sheet parts with measured kerf and stock, a finger-joint algorithm, press-fit checks, printed inserts, and fit coupons.
 prompt	blueprint-electronics	prompts/blueprint-electronics.md	blueprint-electronics	Design electronics with a part ledger, safety layers, ngspice simulations as tests, ERC and DRC, and bench measurements before a build.
 prompt	blueprint-prompt-debug	prompts/blueprint-prompt-debug.md	blueprint-debug	The `debug` command: step through code with given inputs and show variable states, data structures, and edge cases.
 reference	blueprint-function-calls	prompts/blueprint-function-calls.md	blueprint-function-calls	Function-call interface that lets an LLM run, trace, and visualize code from a BluePrint specification during debugging.

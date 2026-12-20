@@ -11,6 +11,16 @@ There is no released version yet. All changes are in the Unreleased section.
 
 ### Added
 
+- `blueprint-lasercut` prompt: laser-cut sheet parts as a companion to
+  `blueprint-openscad`. It covers measured stock and kerf (a 20.00 mm
+  square on every sheet), starting fits, the finger-joint algorithm
+  (`segs()` with an odd count, ownership by parity, one signed `JOINT_C`,
+  depth play `JOINT_D = max(JOINT_C, 0)`), the no-loose-wood rule, printed
+  inserts in cut holes (the magnet cup and its load path), magnet holding
+  load, press-fit geometry checks with seeded faults, coupons, and export.
+  From the spice rack and card box projects (2026-12), where the joint
+  coupon selected `JOINT_C = -0.15` and the check found a notch floor
+  that was too shallow.
 - `blueprint-openscad` section 9.5, Laser: a registration box for layers
   in separate passes. Put the same bounding box, in its own color, in
   each layer file. Score it on a jig sheet, put the workpiece in it, then
