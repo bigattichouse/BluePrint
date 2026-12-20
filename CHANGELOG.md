@@ -21,11 +21,12 @@ There is no released version yet. All changes are in the Unreleased section.
   From the spice rack and card box projects (2026-12), where the joint
   coupon selected `JOINT_C = -0.15` and the check found a notch floor
   that was too shallow.
-- `blueprint-openscad` section 9.5, Laser: a registration box for layers
+- `blueprint-lasercut` section 9.1: a registration box for laser layers
   in separate passes. Put the same bounding box, in its own color, in
   each layer file. Score it on a jig sheet, put the workpiece in it, then
-  cut, score, or engrave, and repeat for each part. A row in the
-  troubleshooting table too.
+  cut, score, or engrave, and repeat for each part. It was first in
+  `blueprint-openscad` section 9.5. That section and the troubleshooting
+  row now refer to `blueprint-lasercut`.
 - `blueprint-electronics` section 17, Product Design Rules: rules for
   hardware, schematic, power supply, protection, capacitors, batteries,
   ESP32, PCB layout, checks before ordering, EMC, and grounding, from 10

@@ -256,6 +256,36 @@ the laser, the stock batch and thickness, the date, and the result.
 - A printed insert exports as STL in its print orientation, with a
   watertight check (each edge shared by exactly two triangles).
 
+### 9.1 Registration box for layers in separate passes
+
+Some jobs have more than one layer: cut, score, engrave, or more than one
+part on one bed. When you run the layers as separate passes, put the same
+bounding box in each layer file.
+
+- Use the same size and the same position in each file. Make the box the
+  size of the workpiece (for example 12 x 6 in). Then the edges of the
+  workpiece align with the scored lines.
+- Give the box its own color, so that the laser software can give it its
+  own operation.
+- Why it works: some laser software (for example Glowforge) places a file
+  by the bounds of its geometry. The box gives each layer file the same
+  bounds, so each layer lands in the same place.
+
+Sequence:
+
+1. Score the box on a sacrificial sheet (paper or card) on the bed.
+2. Put the workpiece in the scored box.
+3. Run the cut, score, or engrave pass of that layer.
+4. For the next part or layer, keep the scored box, or score it again.
+   Put the next piece in it, and repeat.
+
+Do not cut the box on the workpiece. Score it on the jig sheet only. Set
+it to ignore on the passes over the workpiece.
+
+Troubleshooting: if the layers do not line up between passes, each layer
+file probably has different bounds. Put the same registration box in each
+file.
+
 ---
 
 ## 10. Checklist
@@ -273,4 +303,5 @@ the laser, the stock batch and thickness, the date, and the result.
 [ ] Insert stack heights asserted; wall >= 2 perimeters; print orientation stated
 [ ] Holding load measured with the real insert; allowed load below it
 [ ] SVG scale checked by script; cut and engrave colors checked
+[ ] Layers in separate passes: the same registration box in each file, scored on a jig sheet only
 ```

@@ -710,22 +710,8 @@ Apply these where relevant. Name them explicitly when they inform a decision.
   not the modeled size.
 - **Laser:** kerf, double-compensation, real stock thickness, and
   direction-dependent behavior.
-- **Registration box for layers in separate passes.** When a job overlays
-  more than one layer (cut, score, engrave, or more than one part on one
-  bed), put the same bounding box in each layer file. It has the same
-  size and the same position in each file, and its own color, so that the
-  laser software can give it its own operation. Use it in this sequence:
-  1. Score the box on a sacrificial sheet (paper or card) on the bed.
-  2. Put the workpiece in the box.
-  3. Run the cut, score, or engrave pass of that layer.
-  4. For the next part or layer, keep the scored box, or score it again,
-     and repeat.
-  Make the box the size of the workpiece (for example 12 x 6 in), so that
-  the edges of the workpiece align with the scored lines. Some laser
-  software places a file by the bounds of its geometry. The box makes each
-  layer file have the same bounds, so each layer lands in the same place.
-  Do not cut the box on the workpiece. Give it the score operation on the
-  jig sheet only, or ignore it on the passes on the workpiece.
+- **Registration box for layers in separate passes:** see
+  **blueprint-lasercut.md** section 9.1.
 - **CNC:** tool radius at internal corners, dogbone reliefs, stock,
   workholding, and drill-versus-mill choices.
 
@@ -886,7 +872,7 @@ anything.
 | Outside dimensions too small | Shrinkage, kerf, compensation, model, calibration | Measure the stock or the part. Inspect the process compensation |
 | Printed holes undersize | Extrusion, orientation, cooling, first layer | Print a hole coupon in the same orientation |
 | Laser slots too tight | Stock thicker than assumed, kerf, import scale | Measure the stock. Cut a kerf coupon |
-| Laser layers do not line up between passes | Each layer file has different bounds, so the software places each one differently | Put the same registration box in each layer file (section 9.5). Score it on a jig sheet, and put the workpiece in it |
+| Laser layers do not line up between passes | Each layer file has different bounds, so the software places each one differently | Put the same registration box in each layer file (blueprint-lasercut section 9.1). Score it on a jig sheet, and put the workpiece in it |
 | CNC corner will not accept a square tab | Cutter radius not accounted for | Check the tool diameter. Add a corner relief |
 | Parts fit alone but the assembly binds | Stack-up, alignment, warping, wrong datum | Measure the assembly interfaces together |
 | Snap tab breaks | Poor orientation, thin root, sharp corner, fatigue | Test a geometry/orientation coupon |
