@@ -11,6 +11,11 @@ There is no released version yet. All changes are in the Unreleased section.
 
 ### Added
 
+- `blueprint-openscad` section 9.5, Laser: a registration box for layers
+  in separate passes. Put the same bounding box, in its own color, in
+  each layer file. Score it on a jig sheet, put the workpiece in it, then
+  cut, score, or engrave, and repeat for each part. A row in the
+  troubleshooting table too.
 - `blueprint-electronics` section 17, Product Design Rules: rules for
   hardware, schematic, power supply, protection, capacitors, batteries,
   ESP32, PCB layout, checks before ordering, EMC, and grounding, from 10
